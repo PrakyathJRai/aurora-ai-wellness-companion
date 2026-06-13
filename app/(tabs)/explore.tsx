@@ -1,112 +1,231 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React, { useState } from "react";
+import {
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
-import { Collapsible } from '@/components/ui/collapsible';
-import { ExternalLink } from '@/components/external-link';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Fonts } from '@/constants/theme';
+export default function AICompanion() {
+  const [message, setMessage] = useState("");
+  const [response, setResponse] = useState(
+    "Hi 👋 I'm Aurora. Your personal wellness companion."
+  );
 
-export default function TabTwoScreen() {
+  const handleSend = () => {
+  const msg = message.toLowerCase();
+
+  if (
+    msg.includes("how am i doing") ||
+    msg.includes("my progress") ||
+    msg.includes("today")
+  ) {
+   setResponse(
+  "📊 Today's Summary\n\n💧 Water: Good\n😴 Sleep: Good\n😊 Mood: Positive\n\nHealth Score: 85%"
+);
+  }
+
+  else if (
+    msg.includes("why sleep") ||
+    msg.includes("importance of sleep") ||
+    msg.includes("why should i sleep")
+  ) {
+    setResponse(
+      "😴 Sleep helps your brain recover, improves memory, boosts immunity, and improves mood. Most adults need 7-9 hours every night."
+    );
+  }
+
+  else if (
+    msg.includes("why water") ||
+    msg.includes("why drink water") ||
+    msg.includes("importance of water")
+  ) {
+    setResponse(
+      "💧 Water helps regulate body temperature, transport nutrients, improve concentration, and keep your body functioning properly."
+    );
+  }
+
+  else if (
+    msg.includes("mood") ||
+    msg.includes("sad") ||
+    msg.includes("happy")
+  ) {
+   setResponse(
+  "😊 Tracking your mood daily helps identify patterns and improve emotional wellbeing."
+);
+  }
+
+  else if (
+    msg.includes("health score") ||
+    msg.includes("score")
+  ) {
+   setResponse(
+  "📊 Your Health Score is calculated using hydration, sleep, and mood. Keep improving all three areas for better wellbeing."
+);
+  }
+
+  else if (
+    msg.includes("sleep")
+  ) {
+    setResponse(
+  "😴 Aim for 7-9 hours of quality sleep every night for optimal health and recovery."
+);
+  }
+
+  else if (
+    msg.includes("water")
+  ) {
+    setResponse(
+  "💧 Try to drink around 3000ml of water daily. Proper hydration helps improve energy, focus, and overall health."
+);
+  }
+
+  else {
+    setResponse(
+      "🤖 I can help with water intake, sleep, mood tracking, health score, and daily wellness insights. Try asking 'How am I doing today?'"
+    );
+  }
+
+  setMessage("");
+};
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
-      headerImage={
-        <IconSymbol
-          size={310}
-          color="#808080"
-          name="chevron.left.forwardslash.chevron.right"
-          style={styles.headerImage}
+    <View style={styles.container}>
+      <Text style={styles.header}>Aurora AI</Text>
+
+      <View style={styles.heroCard}>
+        <Text style={styles.heroTitle}>
+          Understand yourself better every day
+        </Text>
+
+        <Text style={styles.heroText}>
+          Your personal AI companion for health,
+          habits and wellbeing.
+        </Text>
+      </View>
+
+      <View style={styles.suggestionContainer}>
+        <Text style={styles.suggestion}>💧 Water</Text>
+        <Text style={styles.suggestion}>😴 Sleep</Text>
+        <Text style={styles.suggestion}>😊 Mood</Text>
+      </View>
+
+      <ScrollView style={styles.chatContainer}>
+        <View style={styles.botBubble}>
+          <Text style={styles.botText}>{response}</Text>
+        </View>
+      </ScrollView>
+
+      <View style={styles.inputContainer}>
+        <TextInput
+          placeholder="Ask Aurora something..."
+          value={message}
+          onChangeText={setMessage}
+          style={styles.input}
         />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText
-          type="title"
-          style={{
-            fontFamily: Fonts.rounded,
-          }}>
-          Explore
-        </ThemedText>
-      </ThemedView>
-      <ThemedText>This app includes example code to help you get started.</ThemedText>
-      <Collapsible title="File-based routing">
-        <ThemedText>
-          This app has two screens:{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/explore.tsx</ThemedText>
-        </ThemedText>
-        <ThemedText>
-          The layout file in <ThemedText type="defaultSemiBold">app/(tabs)/_layout.tsx</ThemedText>{' '}
-          sets up the tab navigator.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/router/introduction">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Android, iOS, and web support">
-        <ThemedText>
-          You can open this project on Android, iOS, and the web. To open the web version, press{' '}
-          <ThemedText type="defaultSemiBold">w</ThemedText> in the terminal running this project.
-        </ThemedText>
-      </Collapsible>
-      <Collapsible title="Images">
-        <ThemedText>
-          For static images, you can use the <ThemedText type="defaultSemiBold">@2x</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">@3x</ThemedText> suffixes to provide files for
-          different screen densities
-        </ThemedText>
-        <Image
-          source={require('@/assets/images/react-logo.png')}
-          style={{ width: 100, height: 100, alignSelf: 'center' }}
-        />
-        <ExternalLink href="https://reactnative.dev/docs/images">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Light and dark mode components">
-        <ThemedText>
-          This template has light and dark mode support. The{' '}
-          <ThemedText type="defaultSemiBold">useColorScheme()</ThemedText> hook lets you inspect
-          what the user&apos;s current color scheme is, and so you can adjust UI colors accordingly.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/develop/user-interface/color-themes/">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Animations">
-        <ThemedText>
-          This template includes an example of an animated component. The{' '}
-          <ThemedText type="defaultSemiBold">components/HelloWave.tsx</ThemedText> component uses
-          the powerful{' '}
-          <ThemedText type="defaultSemiBold" style={{ fontFamily: Fonts.mono }}>
-            react-native-reanimated
-          </ThemedText>{' '}
-          library to create a waving hand animation.
-        </ThemedText>
-        {Platform.select({
-          ios: (
-            <ThemedText>
-              The <ThemedText type="defaultSemiBold">components/ParallaxScrollView.tsx</ThemedText>{' '}
-              component provides a parallax effect for the header image.
-            </ThemedText>
-          ),
-        })}
-      </Collapsible>
-    </ParallaxScrollView>
+
+        <TouchableOpacity
+          style={styles.sendButton}
+          onPress={handleSend}
+        >
+          <Text style={styles.sendText}>Send</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  headerImage: {
-    color: '#808080',
-    bottom: -90,
-    left: -35,
-    position: 'absolute',
+  container: {
+    flex: 1,
+    backgroundColor: "#F8FAFC",
+    padding: 20,
   },
-  titleContainer: {
-    flexDirection: 'row',
-    gap: 8,
+
+  header: {
+    fontSize: 32,
+    fontWeight: "700",
+    color: "#6C63FF",
+    marginTop: 50,
+    marginBottom: 20,
+  },
+
+  heroCard: {
+    backgroundColor: "#6C63FF",
+    borderRadius: 24,
+    padding: 20,
+    marginBottom: 20,
+  },
+
+  heroTitle: {
+    color: "#FFFFFF",
+    fontSize: 22,
+    fontWeight: "700",
+    marginBottom: 8,
+  },
+
+  heroText: {
+    color: "#EDE9FE",
+    fontSize: 15,
+    lineHeight: 22,
+  },
+
+  suggestionContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 20,
+  },
+
+  suggestion: {
+    backgroundColor: "#FFFFFF",
+    paddingVertical: 10,
+    paddingHorizontal: 15,
+    borderRadius: 20,
+    fontWeight: "600",
+  },
+
+  chatContainer: {
+    flex: 1,
+  },
+
+  botBubble: {
+    backgroundColor: "#FFFFFF",
+    padding: 16,
+    borderRadius: 18,
+    marginBottom: 10,
+  },
+
+  botText: {
+    color: "#334155",
+    fontSize: 15,
+    lineHeight: 22,
+  },
+
+  inputContainer: {
+    marginTop: 10,
+  },
+
+  input: {
+    backgroundColor: "#FFFFFF",
+    borderRadius: 14,
+    padding: 15,
+    borderWidth: 1,
+    borderColor: "#E2E8F0",
+  },
+
+  sendButton: {
+    backgroundColor: "#6C63FF",
+    borderRadius: 14,
+    padding: 15,
+    alignItems: "center",
+    marginTop: 10,
+  },
+
+  sendText: {
+    color: "#FFFFFF",
+    fontSize: 16,
+    fontWeight: "700",
   },
 });
